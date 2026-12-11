@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CAPR-Flow reconstructs ECG from PPG using beat-wise pulse arrival times, an anchor-conditioned PQRST prior, and residual MeanFlow.">
+  <title>CAPR-Flow | AAAI-27</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23142b41'/%3E%3Cpath d='M4 17h6l3-5 4 10 4-13 3 8h4' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script src="./assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#overview">CAPR<span>-Flow</span></a>
+      <nav aria-label="Project">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="overview">
+    <section class="hero" aria-labelledby="title">
+      <div class="shell hero-layout">
+        <div>
+          <p class="eyebrow">Accepted to AAAI-27 · Main Technical Track</p>
+          <h1 id="title">CAPR<span>-Flow</span></h1>
+          <p class="subtitle">Cardiac Anchor Prior-Guided Residual MeanFlow for ECG Reconstruction from PPG</p>
+          <ul class="authors" aria-label="Authors">
+            <li>Haonan Zhang<sup>1</sup></li>
+            <li>Haoxuan Sun<sup>2</sup></li>
+            <li>Xiaotong Wu<sup>3</sup></li>
+            <li>Wenchuan Chen<sup>4</sup></li>
+            <li>Chen Liang<sup>1*</sup></li>
+          </ul>
+          <ol class="affiliations">
+            <li><span>1</span> The Hong Kong University of Science and Technology (Guangzhou)</li>
+            <li><span>2</span> Vanderbilt University</li>
+            <li><span>3</span> Beihang University</li>
+            <li><span>4</span> College of Mechatronics and Control Engineering, Shenzhen University</li>
+          </ol>
+          <p class="corresponding">* Corresponding author</p>
+        </div>
+
+        <figure class="signal">
+          <svg viewBox="0 0 368 210" role="img" aria-label="Illustrative PPG pulse and ECG traces with a pulse arrival time marker">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                <path d="M16 0H0V16" fill="none" stroke="#dce7ef" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="368" height="210" fill="url(#grid)"/>
+            <path d="M99 42V176M139 42V176" stroke="#8fabc5" stroke-dasharray="4 4" fill="none"/>
+            <path d="M99 107H139m-40-4v8m40-8v8" stroke="#476886" fill="none"/>
+            <text x="119" y="100" text-anchor="middle">PAT</text>
+            <text x="16" y="26">PPG</text>
+            <text x="16" y="139">ECG</text>
+            <path class="trace trace-ppg" pathLength="1" d="M16 77C32 77 36 72 45 54S62 45 71 60S89 78 117 77C129 76 131 58 139 47S152 51 161 64S178 78 218 77C231 76 233 58 241 47S254 51 263 64S279 78 317 77C330 76 332 58 340 47S352 49 354 55"/>
+            <path class="trace trace-ecg" pathLength="1" d="M16 174H30q7-10 14 0h9l4 5 5-25 5 35 5-15h11q6-10 12 0l4-34 5 51 5-17h13q15-14 27 0h32q7-10 14 0h7l4 5 5-31 6 44 5-18h10q15-14 27 0h31q7-10 14 0h8l4 5 5-31 6 44 5-18h10q12-11 17-5"/>
+          </svg>
+          <figcaption>Illustrative signals · PPG and ECG</figcaption>
+        </figure>
+
+        <div class="hero-resources" aria-label="Upcoming project resources">
+          <button type="button" disabled>Paper PDF <span>Coming Soon</span></button>
+          <button type="button" disabled>Code <span>Coming Soon</span></button>
+          <button type="button" disabled>BibTeX <span>Coming Soon</span></button>
+          <button type="button" disabled>Dataset <span>Coming Soon</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section abstract" aria-labelledby="abstract-title" data-reveal>
+      <h2 id="abstract-title">Abstract</h2>
+      <div class="prose">
+        <p>Photoplethysmography (PPG) provides an accessible way to monitor cardiovascular activity through wearable devices. However, reconstructing electrocardiography (ECG) from PPG remains challenging because peripheral pulse events occur after cardiac electrical activation. This delay varies across beats and subjects. Direct waveform mapping can therefore entangle event alignment with waveform reconstruction.</p>
+        <p>We present CAPR-Flow, a beat-aligned residual reconstruction framework for PPG-to-ECG estimation. CAPR-Flow first estimates beat-wise pulse arrival time (PAT) to map PPG events to dynamic ECG anchors. These anchors define an anchor-conditioned PQRST prior that represents recurring cardiac structure. A paired conditional Residual MeanFlow estimator then models the waveform variation not captured by the prior.</p>
+        <p>The residual network requires only one full-interval evaluation at inference. Experiments across five dataset-specific test splits show that CAPR-Flow achieves the lowest RMSE and MAE point estimates among the evaluated methods. On MIMIC-BP, it achieves an RMSE of 0.270 ± 0.012 and an MAE of 0.205 ± 0.009, with an R-F1 of 0.985 ± 0.008 and an R-peak timing error of 8.22 ± 1.25 ms. The model contains 19.6 million parameters and reconstructs an 8-second window in 2.27 ms.</p>
+      </div>
+    </section>
+
+    <section id="method" class="method-section" aria-labelledby="method-title">
+      <div class="shell section">
+        <div data-reveal>
+          <h2 id="method-title">Method overview</h2>
+          <p class="prose">CAPR-Flow decomposes PPG-to-ECG reconstruction into three stages. The framework first establishes beat correspondence. It then models recurring cardiac structure with an anchor-conditioned prior. Finally, it estimates the remaining waveform variation through conditional residual generation.</p>
+        </div>
+        <div class="method-diagram" data-reveal>
+          <div class="pipeline" aria-hidden="true"><span></span></div>
+          <ol class="stages">
+            <li>
+              <span class="step" aria-hidden="true">01</span>
+              <h3>Beat-wise PAT Prediction</h3>
+              <p>A lightweight neural network detects PPG events and estimates beat-wise pulse arrival times. The predicted delays map peripheral pulse events to dynamic ECG anchors.</p>
+            </li>
+            <li>
+              <span class="step" aria-hidden="true">02</span>
+              <h3>Anchor-conditioned PQRST Prior</h3>
+              <p>The predicted ECG anchors define a PQRST prior using five Gaussian basis components. The prior represents recurring cardiac structure and provides a coarse reference for residual reconstruction.</p>
+            </li>
+            <li>
+              <span class="step" aria-hidden="true">03</span>
+              <h3>Paired Conditional Residual MeanFlow</h3>
+              <p>The residual branch learns the waveform variation not captured by the prior. It uses paired residual supervision and requires only one full-interval evaluation at inference.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="paper-figure" data-reveal>
+          <img src="./assets/images/fig1.png" width="2520" height="872" loading="lazy" decoding="async" alt="CAPR-Flow architecture. The main path maps input PPG events to dynamic ECG anchors, builds a PQRST prior, and adds a one-step MeanFlow residual to reconstruct ECG. The upper path shows the residual training bridge.">
+          <figcaption><strong>Figure 1.</strong> Overview of CAPR-Flow. Beat-wise PAT prediction establishes dynamic ECG anchors, which define an anchor-conditioned PQRST prior. Paired conditional Residual MeanFlow then reconstructs the remaining waveform variation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="shell section" aria-labelledby="results-title" data-reveal>
+      <h2 id="results-title">Experimental highlights</h2>
+      <p class="prose">CAPR-Flow is evaluated on five paired PPG–ECG datasets. The evaluation covers waveform reconstruction and cardiac-event alignment. Additional experiments examine fiducial interval agreement, downstream utility, controlled perturbations, component ablations, and inference efficiency.</p>
+      <div class="results-layout">
+        <dl class="highlights">
+          <div><dt>RMSE</dt><dd><span data-count>0.270</span><small>± 0.012</small></dd></div>
+          <div><dt>R-F1</dt><dd><span data-count>0.985</span><small>± 0.008</small></dd></div>
+          <div><dt>Inference</dt><dd><span data-count>2.27</span><small>ms</small></dd></div>
+        </dl>
+        <table>
+          <caption>MIMIC-BP performance and inference efficiency</caption>
+          <thead><tr><th scope="col">Metric</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">RMSE</th><td>0.270 ± 0.012</td></tr>
+            <tr><th scope="row">MAE</th><td>0.205 ± 0.009</td></tr>
+            <tr><th scope="row">R-F1</th><td>0.985 ± 0.008</td></tr>
+            <tr><th scope="row">R-peak timing error</th><td>8.22 ± 1.25 ms</td></tr>
+            <tr><th scope="row">Parameters</th><td>19.6M</td></tr>
+            <tr><th scope="row">Inference latency</th><td>2.27 ms / 8-second window</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="datasets" aria-label="Evaluation datasets">
+        <li>MIMIC-BP</li><li>BIDMC</li><li>MIMIC-III-Ext</li><li>CapnoBase</li><li>WESAD</li>
+      </ul>
+    </section>
+
+    <section id="resources" class="resource-section" aria-labelledby="resources-title">
+      <div class="shell section" data-reveal>
+        <h2 id="resources-title">Resources</h2>
+        <ul class="resource-grid">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><h3>Paper</h3><p>Coming Soon</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg><h3>Source Code</h3><p>Coming Soon</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6v6a4 4 0 0 1-4 4m8-10h6v6a4 4 0 0 1-4 4M4 7v6h6m4-6v6h6"/></svg><h3>BibTeX</h3><p>Coming Soon</p></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><h3>Dataset</h3><p>Coming Soon</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="shell section acknowledgments" aria-labelledby="ack-title" data-reveal>
+      <h2 id="ack-title">Acknowledgments</h2>
+      <p>This work is supported by the Natural Science Foundation of China under Grant No. 62502411.</p>
+    </section>
+  </main>
+
+  <footer><div class="shell">© 2027 CAPR-Flow.</div></footer>
+</body>
+</html>
